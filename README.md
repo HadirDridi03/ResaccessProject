@@ -57,9 +57,80 @@ Communication through a **REST API**, with **JWT tokens** for authentication.
 
 ![Use case diagram](images/use-case-diagram.png)
 
-**Class diagram**
+**Class diagram** (based on the Mongoose models)
 
-![Class diagram](images/class-diagram.png)
+```mermaid
+classDiagram
+    direction LR
+    class User {
+        +ObjectId _id
+        +String name
+        +String email
+        +String password
+        +String role
+        +String phone
+        +String idNumber
+        +Date createdAt
+        +Date updatedAt
+    }
+    class Equipment {
+        +ObjectId _id
+        +String name
+        +String category
+        +String description
+        +String photo
+        +Boolean available
+        +String start_time
+        +String end_time
+        +Date createdAt
+        +Date updatedAt
+    }
+    class Reservation {
+        +ObjectId _id
+        +ObjectId user
+        +ObjectId equipment
+        +String date
+        +String heureDebut
+        +String heureFin
+        +String motif
+        +String status
+        +Date createdAt
+        +Date updatedAt
+    }
+    User "1" --> "0..*" Reservation : makes
+    Equipment "1" --> "0..*" Reservation : is booked in
+```
+
+- `role`: `user` or `admin`
+- `available`: `true` = available, `false` = under maintenance
+- `status`: `pending`, `approved`, `rejected` or `annulée` (cancelled)
+- `password` is stored hashed with Bcrypt
+
+## 📸 Screenshots
+
+**Landing page**
+
+![Landing page](images/landing.png)
+
+**User side – equipment catalogue with search and status filter**
+
+![Equipment list](images/equipments.png)
+
+**User side – my bookings (status, edit and cancel)**
+
+![My bookings](images/my-reservations.png)
+
+**Admin side – all bookings: search, CSV export, accept / refuse**
+
+![All bookings](images/admin-reservations.png)
+
+**Admin side – user management**
+
+![User management](images/admin-users.png)
+
+**Admin side – add new equipment**
+
+![Add equipment](images/add-equipment.png)
 
 ## 🛠️ Tech Stack
 
